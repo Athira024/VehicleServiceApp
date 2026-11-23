@@ -14,7 +14,7 @@ namespace VehicleServiceApp.Controllers
             DataTable dt;
             if (!string.IsNullOrEmpty(searchQuery))
             {
-                dt = dbobj.SearchServices(searchQuery); // Or filter the DataTable directly
+                dt = dbobj.SearchServices(searchQuery); 
             }
             else
             {
@@ -22,8 +22,6 @@ namespace VehicleServiceApp.Controllers
             }
             return View(dt);
         }
-
-        // --- REGISTER VEHICLE ---
         [HttpGet]
         public IActionResult RegisterVehicle()
         {
@@ -45,15 +43,11 @@ namespace VehicleServiceApp.Controllers
             }
             return View();
         }
-
-        // --- SEARCH AVAILABLE SERVICES ---
         public IActionResult SearchServices()
         {
             DataTable dt = dbobj.GetAllServices();
             return View(dt);
         }
-
-        // --- BOOK SERVICE ---
         [HttpGet]
         public IActionResult BookService(int sId)
         {
@@ -80,8 +74,6 @@ namespace VehicleServiceApp.Controllers
                 return View(obcls);
             }
         }
-
-        // --- SERVICE HISTORY / LAST SERVICE HISTORY ---
         public IActionResult ServiceHistory()
         {
             int? regId = HttpContext.Session.GetInt32("Reg_Id");
@@ -92,7 +84,6 @@ namespace VehicleServiceApp.Controllers
             DataTable dt = dbobj.GetServiceHistoryByCustomer(regId.Value);
             return View(dt);
         }
-        // --- GIVE FEEDBACK ---
         [HttpGet]
         public IActionResult GiveFeedback()
         {

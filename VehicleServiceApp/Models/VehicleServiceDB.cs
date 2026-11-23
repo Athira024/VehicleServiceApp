@@ -12,15 +12,11 @@ namespace VehicleServiceApp.Models
             try
             {
 
-                con.Open(); // <-- Open connection FIRST
-
-                // Step B: Get the latest generated Customer ID
+                con.Open();
                 SqlCommand cmdMaxId = new SqlCommand("sp_MaxIdLogin", con);
                 cmdMaxId.CommandType = CommandType.StoredProcedure;
                 object maxResult = cmdMaxId.ExecuteScalar();
                 int nextId = (maxResult != DBNull.Value && maxResult != null) ? Convert.ToInt32(maxResult) + 1 : 1;
-
-                // Step A: Insert into Customer table using sp_CustomerReg
                 SqlCommand cmd = new SqlCommand("sp_CustomerReg", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@cid", nextId);
@@ -30,7 +26,6 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@caddr", obj.Customer_Address);
                 cmd.ExecuteNonQuery();
 
-                // Step C: Insert into Login Table using sp_LogInsert
                 SqlCommand cmdLog = new SqlCommand("sp_LogInsert", con);
                 cmdLog.CommandType = CommandType.StoredProcedure;
                 cmdLog.Parameters.AddWithValue("@rid", nextId);
@@ -48,22 +43,16 @@ namespace VehicleServiceApp.Models
                 return ex.Message;
             }
         }
-    
-        
 
         public string InsertAdmin(AdminCls obj)
         {
             try
             {
-                con.Open(); // <-- Open connection FIRST
-
-                // Step B: Get the next/max Reg_Id using your sp_MaxIdLogin procedure
+                con.Open(); 
                 SqlCommand cmdMaxId = new SqlCommand("sp_MaxIdLogin", con);
                 cmdMaxId.CommandType = CommandType.StoredProcedure;
                 object maxResult = cmdMaxId.ExecuteScalar();
                 int nextId = (maxResult != DBNull.Value && maxResult != null) ? Convert.ToInt32(maxResult) + 1 : 1;
-
-                // Step A: Insert into Admin table using sp_AdminReg
                 SqlCommand cmd = new SqlCommand("sp_AdminReg", con);
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@adid", nextId);
@@ -72,7 +61,6 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@adphn", obj.Admin_Phone);
                 cmd.ExecuteNonQuery();
 
-                // Step C: Insert into Login Table using sp_LogInsert
                 SqlCommand cmdLog = new SqlCommand("sp_LogInsert", con);
                 cmdLog.CommandType = CommandType.StoredProcedure;
                 cmdLog.Parameters.AddWithValue("@rid", nextId);
@@ -90,8 +78,6 @@ namespace VehicleServiceApp.Models
                 return ex.Message;
             }
         }
-        
-      
 
         public string LoginCheck(string uname, string password)
         {
@@ -207,12 +193,8 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@cid", obj.Customer_Id);
                 cmd.Parameters.AddWithValue("@vid", obj.Vehicle_Id);
                 cmd.Parameters.AddWithValue("@sid", obj.Service_Id);
-
-                // FIX: Ensure Booking_Date is not default/min value to avoid SqlDateTime overflow
                 DateTime bookingDate = (obj.Booking_Date == default(DateTime)) ? DateTime.Now : obj.Booking_Date;
                 cmd.Parameters.AddWithValue("@bkdate", bookingDate);
-
-                // Handle Service_Date safely as well (if it can be optional/null)
                 if (obj.Service_Date == default(DateTime))
                 {
                     cmd.Parameters.AddWithValue("@servicedt", DBNull.Value);
@@ -249,11 +231,9 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@feedback", obj.Feedback);
                 string replyText = string.IsNullOrEmpty(obj.Reply) ? "Pending Admin Reply" : obj.Reply;
                 cmd.Parameters.AddWithValue("@reply", replyText);
-                // Prevent SqlDateTime overflow by forcing DateTime.Now if date is default/empty
                 DateTime feedbackDate = (obj.F_Date == default(DateTime)) ? DateTime.Now : obj.F_Date;
                 cmd.Parameters.AddWithValue("@dt", feedbackDate);
-
-                cmd.Parameters.AddWithValue("@status", "Pending"); // Default status when customer submits feedback
+                cmd.Parameters.AddWithValue("@status", "Pending"); 
 
                 con.Open();
                 cmd.ExecuteNonQuery();
@@ -272,8 +252,6 @@ namespace VehicleServiceApp.Models
             using (SqlCommand cmd = new SqlCommand("sp_SearchServices", con))
             {
                 cmd.CommandType = CommandType.StoredProcedure;
-
-                // Pass the search text into the @SearchTerm parameter of your SP
                 cmd.Parameters.AddWithValue("@SearchTerm", string.IsNullOrEmpty(searchTerm) ? "" : searchTerm);
 
                 using (SqlDataAdapter da = new SqlDataAdapter(cmd))
@@ -390,7 +368,6 @@ namespace VehicleServiceApp.Models
                 con.Close();
             }
         }
-        // Fetch a single service by ID to populate the edit form
         public ServiceCls GetServiceById(int serviceId)
         {
             ServiceCls model = null;
@@ -418,7 +395,6 @@ namespace VehicleServiceApp.Models
             return model;
         }
 
-        // Update the service details
         public void UpdateService(ServiceCls obj)
         {
             using (SqlCommand cmd = new SqlCommand("sp_UpdateService", con))

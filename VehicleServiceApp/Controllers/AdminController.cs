@@ -14,7 +14,7 @@ namespace VehicleServiceApp.Controllers
 
             return View();
         }
-        // --- MANAGE & ADD SERVICES ---
+    
         [HttpGet]
         public IActionResult AddService()
         {
@@ -34,25 +34,25 @@ namespace VehicleServiceApp.Controllers
             }
             return View();
         }
-        // --- VIEW CUSTOMER BOOKINGS & STATUS ---
+        
         public IActionResult ViewBookings()
         {
-            DataTable dt = dbobj.GetAllCustomerBookings(); // Or your database method fetching all bookings
+            DataTable dt = dbobj.GetAllCustomerBookings(); 
             return View(dt);
         }
-        // --- CUSTOMER DIRECTORY ---
+       
         public IActionResult CustomerDirectory()
         {
-            DataTable dt = dbobj.GetAllCustomers(); // Calls your database method to fetch registered users
+            DataTable dt = dbobj.GetAllCustomers(); 
             return View(dt);
         }
-        // --- VEHICLE DIRECTORY ---
+      
         public IActionResult VehicleDirectory()
         {
-            DataTable dt = dbobj.GetAllVehicles(); // Calls your database access method
+            DataTable dt = dbobj.GetAllVehicles(); 
             return View(dt);
         }
-        // --- FEEDBACK MANAGEMENT & REPLY ---
+        
         public IActionResult ViewFeedback()
         {
             DataTable dt = dbobj.GetAllFeedback();
@@ -95,7 +95,7 @@ namespace VehicleServiceApp.Controllers
             if (model == null)
             {
                 TempData["msg"] = "Service not found.";
-                return RedirectToAction("ViewServices"); // Or your admin service list action
+                return RedirectToAction("ViewServices"); 
             }
             return View(model);
         }
@@ -106,7 +106,7 @@ namespace VehicleServiceApp.Controllers
             {
                 dbobj.UpdateService(obj);
 
-                // SET THE SUCCESS MESSAGE HERE:
+               
                 TempData["msg"] = "Service details updated successfully!";
 
                 return RedirectToAction("ManageServices");
@@ -120,7 +120,7 @@ namespace VehicleServiceApp.Controllers
         [HttpGet]
         public IActionResult ManageServices()
         {
-            // Fetch all services from your database layer
+           
             DataTable dt = dbobj.GetAllServices();
             return View(dt);
         }

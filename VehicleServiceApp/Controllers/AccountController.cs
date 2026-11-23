@@ -3,11 +3,12 @@ using VehicleServiceApp.Models;
 
 namespace VehicleServiceApp.Controllers
 {
+   
     public class AccountController : Controller
     {
         VehicleServiceDB dbobj = new VehicleServiceDB();
-        // --- CUSTOMER REGISTRATION ---
-        public IActionResult RegisterCustomer()
+       
+        public IActionResult RegisterCustomer() 
         {
             return View();
         }
@@ -27,7 +28,7 @@ namespace VehicleServiceApp.Controllers
                 return View(obcls);
             }
         }
-        // --- ADMIN REGISTRATION ---
+       
         [HttpGet]
         public IActionResult RegisterAdmin()
         {
@@ -48,7 +49,7 @@ namespace VehicleServiceApp.Controllers
                 return View();
             }
         }
-        // --- LOGIN ---
+       
         [HttpGet]
         public IActionResult Login()
         {
