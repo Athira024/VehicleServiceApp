@@ -1,9 +1,11 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using System.Data;
 using VehicleServiceApp.Models;
 
 namespace VehicleServiceApp.Controllers
 {
+    
     public class CustomerController : Controller
     {
         VehicleServiceDB dbobj = new VehicleServiceDB();

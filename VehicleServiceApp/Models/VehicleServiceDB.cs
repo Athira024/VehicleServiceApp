@@ -6,12 +6,10 @@ namespace VehicleServiceApp.Models
     public class VehicleServiceDB
     {
         SqlConnection con = new SqlConnection(@"server=LAPTOP-JV3FS7B9\SQLEXPRESS;database=VehicleServicingDB;Integrated Security=true");
-
         public string InsertCustomer(CustomerCls obj)
         {
             try
             {
-
                 con.Open();
                 SqlCommand cmdMaxId = new SqlCommand("sp_MaxIdLogin", con);
                 cmdMaxId.CommandType = CommandType.StoredProcedure;
@@ -25,7 +23,6 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@cphn", obj.Customer_Phone);
                 cmd.Parameters.AddWithValue("@caddr", obj.Customer_Address);
                 cmd.ExecuteNonQuery();
-
                 SqlCommand cmdLog = new SqlCommand("sp_LogInsert", con);
                 cmdLog.CommandType = CommandType.StoredProcedure;
                 cmdLog.Parameters.AddWithValue("@rid", nextId);
@@ -33,7 +30,6 @@ namespace VehicleServiceApp.Models
                 cmdLog.Parameters.AddWithValue("@pw", obj.Password);
                 cmdLog.Parameters.AddWithValue("@utype", "Customer");
                 cmdLog.ExecuteNonQuery();
-
                 con.Close();
                 return "Customer Registered Successfully";
             }
@@ -43,7 +39,6 @@ namespace VehicleServiceApp.Models
                 return ex.Message;
             }
         }
-
         public string InsertAdmin(AdminCls obj)
         {
             try
@@ -60,7 +55,6 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@admail", obj.Admin_Email);
                 cmd.Parameters.AddWithValue("@adphn", obj.Admin_Phone);
                 cmd.ExecuteNonQuery();
-
                 SqlCommand cmdLog = new SqlCommand("sp_LogInsert", con);
                 cmdLog.CommandType = CommandType.StoredProcedure;
                 cmdLog.Parameters.AddWithValue("@rid", nextId);
@@ -68,7 +62,6 @@ namespace VehicleServiceApp.Models
                 cmdLog.Parameters.AddWithValue("@pw", obj.Password);
                 cmdLog.Parameters.AddWithValue("@utype", "Admin");
                 cmdLog.ExecuteNonQuery();
-
                 con.Close();
                 return "Admin Registered Successfully";
             }
@@ -78,7 +71,6 @@ namespace VehicleServiceApp.Models
                 return ex.Message;
             }
         }
-
         public string LoginCheck(string uname, string password)
         {
             try
@@ -98,7 +90,6 @@ namespace VehicleServiceApp.Models
                 throw;
             }
         }
-
         public int GetLogId(string uname, string password)
         {
             try
@@ -118,7 +109,6 @@ namespace VehicleServiceApp.Models
                 return 0;
             }
         }
-
         public string InsertService(ServiceCls obj)
         {
             try
@@ -140,7 +130,6 @@ namespace VehicleServiceApp.Models
                 return ex.Message;
             }
         }
-
         public string InsertVehicle(VehicleCls obj)
         {
             try
@@ -163,7 +152,6 @@ namespace VehicleServiceApp.Models
                 return ex.Message;
             }
         }
-
         public DataTable GetAllServices()
         {
             DataTable dt = new DataTable();
@@ -182,7 +170,6 @@ namespace VehicleServiceApp.Models
             }
             return dt;
         }
-
         public string InsertBooking(BookingCls obj)
         {
             try
@@ -203,13 +190,12 @@ namespace VehicleServiceApp.Models
                 {
                     cmd.Parameters.AddWithValue("@servicedt", obj.Service_Date);
                 }
-
-                cmd.Parameters.AddWithValue("@servicemode", string.IsNullOrEmpty(obj.Service_Mode) ? (object)DBNull.Value : obj.Service_Mode);
+                cmd.Parameters.AddWithValue("@servicemode", string.IsNullOrEmpty(obj.Service_Mode) ? (object)DBNull.Value : 
+                    obj.Service_Mode);
                 cmd.Parameters.AddWithValue("@bkstatus", "Pending");
                 con.Open();
                 cmd.ExecuteNonQuery();
                 con.Close();
-
                 return "Booking Placed Successfully";
             }
             catch (Exception ex)
@@ -217,9 +203,7 @@ namespace VehicleServiceApp.Models
                 if (con.State == ConnectionState.Open) con.Close();
                 return ex.Message;
             }
-        }
-            
-
+        }       
         public string InsertFeedback(FeedbackCls obj)
         {
             try
@@ -234,7 +218,6 @@ namespace VehicleServiceApp.Models
                 DateTime feedbackDate = (obj.F_Date == default(DateTime)) ? DateTime.Now : obj.F_Date;
                 cmd.Parameters.AddWithValue("@dt", feedbackDate);
                 cmd.Parameters.AddWithValue("@status", "Pending"); 
-
                 con.Open();
                 cmd.ExecuteNonQuery();
                 con.Close();
@@ -283,7 +266,6 @@ namespace VehicleServiceApp.Models
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@bookingId", bookingId);
                 cmd.Parameters.AddWithValue("@customerId", customerId);
-
                 con.Open();
                 cmd.ExecuteNonQuery();
                 con.Close();
@@ -309,7 +291,6 @@ namespace VehicleServiceApp.Models
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@bookingId", bookingId);
                 cmd.Parameters.AddWithValue("@status", status);
-
                 con.Open();
                 cmd.ExecuteNonQuery();
                 con.Close();
@@ -354,7 +335,6 @@ namespace VehicleServiceApp.Models
             }
             return dt;
         }
-
         public void UpdateFeedbackReply(int feedbackId, string reply)
         {
             using (SqlCommand cmd = new SqlCommand("sp_UpdateFeedbackReply", con))
@@ -362,7 +342,6 @@ namespace VehicleServiceApp.Models
                 cmd.CommandType = CommandType.StoredProcedure;
                 cmd.Parameters.AddWithValue("@feedbackId", feedbackId);
                 cmd.Parameters.AddWithValue("@reply", reply);
-
                 con.Open();
                 cmd.ExecuteNonQuery();
                 con.Close();
@@ -394,7 +373,6 @@ namespace VehicleServiceApp.Models
             }
             return model;
         }
-
         public void UpdateService(ServiceCls obj)
         {
             using (SqlCommand cmd = new SqlCommand("sp_UpdateService", con))
@@ -404,7 +382,6 @@ namespace VehicleServiceApp.Models
                 cmd.Parameters.AddWithValue("@serviceName", obj.Service_Name);
                 cmd.Parameters.AddWithValue("@description", obj.Service_Desc);
                 cmd.Parameters.AddWithValue("@price", obj.Service_Price);
-
                 con.Open();
                 cmd.ExecuteNonQuery();
                 con.Close();

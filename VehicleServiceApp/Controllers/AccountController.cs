@@ -1,4 +1,6 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authentication;
+using Microsoft.AspNetCore.Authentication.Cookies;
+using Microsoft.AspNetCore.Mvc;
 using VehicleServiceApp.Models;
 
 namespace VehicleServiceApp.Controllers
@@ -40,13 +42,14 @@ namespace VehicleServiceApp.Controllers
             try
             {
                 string resp = dbobj.InsertAdmin(obcls);
-                TempData["msg"] = resp;
-                return RedirectToAction("Login");
+                ViewBag.Msg = "Registration successful! You can now log in.";
+                ModelState.Clear();
+                return View();
             }
             catch (Exception ex)
             {
-                TempData["msg"] = ex.Message;
-                return View();
+                ViewBag.Msg = "Error during registration: " + ex.Message;
+                return View(obcls);
             }
         }
        
@@ -56,12 +59,12 @@ namespace VehicleServiceApp.Controllers
             return View();
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Login(string uname, string password)
         {
             try
             {
                 string userType = dbobj.LoginCheck(uname, password);
-
                 if (userType == "Customer" || userType == "Admin")
                 {
                     int regId = dbobj.GetLogId(uname, password);
@@ -84,13 +87,16 @@ namespace VehicleServiceApp.Controllers
                 TempData["msg"] = ex.Message;
                 return View();
             }
-
         }
-        public IActionResult Logout()
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Logout()
         {
-            HttpContext.Session.Clear();
-            return RedirectToAction("Login");
+            await HttpContext.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
+            HttpContext.Session.Clear(); 
+            return RedirectToAction("Login", "Account");
         }
+
     }
 }
     
